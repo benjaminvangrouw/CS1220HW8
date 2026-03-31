@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Wire.h"
+#include <queue>
 
 enum GateType {
 	AND,
@@ -20,9 +21,19 @@ class Gate() {
 
 public:
 
+	Gate(Gatetype type, int delay, Wire * input1, Wire * input2, Wire * output);
+	int getDelay () const { return delay}
+	Wire* getInput(int index) const;
+	Wire* getOutput const;
+	wireState evaluate() const;
+	void step;
+
 private:
 
-	enum GateType type;
+	GateType type;
 	int delay;
 	Wire* input1, * input2;
+	Wire* output;
+	priority_queue<int> outputQueue;
+
 }
