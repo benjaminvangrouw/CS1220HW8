@@ -1,17 +1,18 @@
 /**********************************************
- * Author: Benjamin Van Grouw
- * Date: 03/31/2026
- * CS1220 Final Project
- * Team 2
- *********************************************/
+* Author: Benjamin Van Grouw
+* Date: 03/31/2026
+* CS1220 Final Project
+* Team 2
+**********************************************/
 
 using namespace std;
 #include <string>
 #include <vector>
 
+enum value { UNDEFINED = -1, LOW, HIGH };
+
 class Wire {
     private:
-        enum value { undefined = -1, low, high };
         value         wireState;
         string        wireName;
         int           wireIndex;
@@ -22,7 +23,7 @@ class Wire {
         // what gates they are driving
 
     public:
-        Wire();
+        Wire(value ws = UNDEFINED, string wn = "", int wi = 0);
         void setState  (value ws) { wireState = ws; }
         void setHistory(value h)  { wireHistory.push_back(h); }
         
