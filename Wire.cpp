@@ -1,8 +1,9 @@
-/****************************************
- * Author: Benjamin Van Grouw
- * Date: 03/31/2026
- * CS1220 Final Project
- * Team 2
- ***************************************/
+// Authors: David Hokuf and Benjamin Van Grouw
+// 03/31/26
+// CS1220 Final Project
 
- #include <Wire.h>
+#include "Wire.h"
+
+class Wire {
+
+};
