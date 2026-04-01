@@ -33,6 +33,4 @@ private:
 	int delay;
 	Wire* input1, * input2;
 	Wire* output;
-	priority_queue<int> outputQueue;
-
 };
