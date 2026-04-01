@@ -21,7 +21,7 @@ class Wire {
         vector<Gate*> drives;
 
     public:
-        Wire(value ws = UNDEFINED, string wn = "", int wi = 0);
+        Wire(value ws = value::INDETERMINATE, string wn = "", int wi = 0);
 
         void setState  (value ws) { wireState = ws;           }
         void setHistory(value h)  { wireHistory.push_back(h); }
