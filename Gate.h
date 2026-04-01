@@ -17,7 +17,7 @@ enum GateType {
 
 };
 
-class Gate() {
+class Gate {
 
 public:
 
@@ -25,7 +25,7 @@ public:
 	int getDelay () const { return delay}
 	Wire* getInput(int index) const;
 	Wire* getOutput() const;
-	wireState evaluate() const;
+	value evaluate() const;
 
 private:
 
@@ -35,4 +35,4 @@ private:
 	Wire* output;
 	priority_queue<int> outputQueue;
 
-}
+};
