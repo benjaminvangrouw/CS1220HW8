@@ -8,6 +8,7 @@
 using namespace std;
 #include <string>
 #include <vector>
+#include <Gate.h>
 
 enum value { UNDEFINED = -1, LOW, HIGH };
 
@@ -17,18 +18,19 @@ class Wire {
         string        wireName;
         int           wireIndex;
         vector<value> wireHistory;
-
-        // We are solving this in a slightly different way than was
-        // described in class, so these wires do not need to know 
-        // what gates they are driving
+        vector<Gate*> drives;
 
     public:
         Wire(value ws = UNDEFINED, string wn = "", int wi = 0);
-        void setState  (value ws) { wireState = ws; }
+
+        void setState  (value ws) { wireState = ws;           }
         void setHistory(value h)  { wireHistory.push_back(h); }
+        void setDrives (Gate* d)  { drives.push_back(d);      }
         
-        value getState()         const { return wireState; }
-        string    getName()      const { return wireName;  }
-        int       getIndex()     const { return wireIndex; }
-        void      printHistory() const;
+        value         getState()     const { return wireState; }
+        string        getName()      const { return wireName;  }
+        int           getIndex()     const { return wireIndex; }
+        vector<Gate*> getDrives()    const { return drives;    }
+
+        void   printHistory() const;
 };
