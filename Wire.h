@@ -9,7 +9,7 @@ using namespace std;
 #include <string>
 #include <vector>
 
-enum value { UNDEFINED = -1, LOW, HIGH };
+enum value { INDETERMINATE = -1, LOW, HIGH };
 
 class Wire {
     private:
