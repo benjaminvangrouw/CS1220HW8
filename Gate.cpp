@@ -29,7 +29,7 @@ value Gate::evaluate() const {
 	switch (type) {
 		
 	case AND:
-		if (input1->getState() == HIGH && input2->getState == HIGH) return HIGH;
+		if (input1->getState() == HIGH && input2->getState() == HIGH) return HIGH;
 		else if (input1->getState() == LOW || input2->getState() == LOW) return LOW;
 		else return INDETERMINATE;
 		break;
