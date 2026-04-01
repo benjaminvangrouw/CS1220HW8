@@ -17,7 +17,7 @@ enum GateType {
 
 };
 
-class Gate() {
+class Gate {
 
 public:
 
@@ -35,4 +35,4 @@ private:
 	Wire* output;
 	priority_queue<int> outputQueue;
 
-}
+};
