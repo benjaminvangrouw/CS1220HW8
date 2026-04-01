@@ -2,11 +2,14 @@
 // 03/31/26
 // CS1220 Final Project
 
-#include "Gate.h"
+#include <Gate.h>
 
-// Initialize the gate
 Gate::Gate(GateType type, int delay, Wire* input1, Wire* input2, Wire* output) {
-
+    this->type   = type;
+    this->delay  = delay;
+    this->input1 = input1;
+    this->input2 = input2;
+    this->output = output;
 }
 
 // Return the input wires

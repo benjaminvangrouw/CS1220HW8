@@ -22,7 +22,7 @@ class Gate {
 public:
 
 	Gate(GateType type, int delay, Wire * input1, Wire * input2, Wire * output);
-	int getDelay () const { return delay}
+	int getDelay () const { return delay; }
 	Wire* getInput(int index) const;
 	Wire* getOutput() const;
 	value evaluate() const;
