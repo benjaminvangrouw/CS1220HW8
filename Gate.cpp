@@ -14,12 +14,13 @@ Gate::Gate(GateType type, int delay, Wire* input1, Wire* input2, Wire* output) {
 
 // Return the input wires
 Wire* Gate::getInput(int index) const {
-
+	if (index == 0) return input1;
+	else return input2;
 }
 
 // Get the output wires
 Wire* Gate::getOutput() const {
-
+	return output;
 }
 
 // Evaluate the gate logic
