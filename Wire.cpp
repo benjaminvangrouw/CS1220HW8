@@ -6,16 +6,24 @@
 **********************************************/
 
 #include <iostream>
-#include <Wire.h>
+#include "Wire.h"
 
-Wire::Wire(value ws, string wn, int wi) {
-    wireState = ws;
-    wireName  = wn;
+Wire::Wire(int wi, string wn, value ws) {
     wireIndex = wi;
+    wireName = wn;
+    wireState = ws;
 }
 
 void Wire::printHistory() const {
     for (value i : wireHistory) {
-        cout << i;
+        if (i == -1) {
+            cout << "X";
+        }
+        else if (i == 0) {
+            cout << "_";
+        }
+        else {
+            cout << "-";
+        }
     }
 }
