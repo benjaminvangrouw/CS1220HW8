@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "Wire.h"
+class Wire;
 
 // Types of gates available
 enum GateType {
@@ -32,5 +32,5 @@ private:
 	GateType type;
 	int delay;
 	Wire* input1, * input2;
-	Wire* output;
+Wire* output;
 };

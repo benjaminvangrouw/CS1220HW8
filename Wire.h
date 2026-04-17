@@ -8,7 +8,8 @@
 using namespace std;
 #include <string>
 #include <vector>
-#include <Gate.h>
+
+class Gate;
 
 enum value { INDETERMINATE = -1, LOW, HIGH };
 
@@ -21,11 +22,11 @@ class Wire {
         vector<Gate*> drives;
 
     public:
-        Wire(value ws = value::INDETERMINATE, string wn = "", int wi = 0);
+        Wire(int wi, string wn = "", value ws = value::INDETERMINATE);
 
-        void setState  (value ws) { wireState = ws;           }
-        void setHistory(value h)  { wireHistory.push_back(h); }
-        void setDrives (Gate* d)  { drives.push_back(d);      }
+        void setState  (value ws)          { wireState = ws;              }
+        void setHistory(value h, int time) { wireHistory.push_back(h); }
+        void setDrives (Gate* d)           { drives.push_back(d);      }
         
         value         getState()     const { return wireState; }
         string        getName()      const { return wireName;  }
