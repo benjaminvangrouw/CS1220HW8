@@ -40,6 +40,7 @@ Wire* Circuit::getWirePtr(string wn) {
 	for (int i = 0; i < wires.size(); i++) {
 		if (wires.at(i)->getName() == wn) return wires.at(i);
 	}
+	return nullptr;
 }
 		
 void Circuit::simulate() {
