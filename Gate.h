@@ -6,6 +6,8 @@
 
 class Wire;
 
+enum value { INDETERMINATE = -1, LOW, HIGH };
+
 // Types of gates available
 enum GateType {
 	AND,
