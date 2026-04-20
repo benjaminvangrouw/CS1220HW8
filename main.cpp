@@ -39,7 +39,7 @@ int main() {
 
 void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 	
-	string next, name;
+	string next, name, trash;
 	int index;
 	// While there are more characters in the file
 	while (*circuitFile >> next) {
@@ -62,7 +62,7 @@ void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 		int output;
 		GateType type;
 		*circuitFile >> delay;
-		circuitFile->ignore();
+		*circuitFile >> trash;
 		*circuitFile >> input1 >> input2 >> output;
 		if (next == "AND") type = GateType::AND;
 		else if (next == "OR") type = GateType::OR;
@@ -70,6 +70,7 @@ void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 		else if (next == "NAND") type = GateType::NAND;
 		else if (next == "NOR") type = GateType::NOR;
 		else if (next == "XNOR") type = GateType::XNOR;
+		else cerr << "Invalid keyword in file" << endl;
 		Gate newGate(type, delay, circuit->getWire(input1), circuit->getWire(input2), circuit->getWire(output));
 		circuit->addGate(&newGate);
 			
@@ -81,6 +82,9 @@ void parseVectorFile (ifstream *vectorFile, Circuit* circuit) {
 	string next;
 	// While thre are more characters in the file
 	while (*vectorFile >> next) {
-		
+		string trash;
+		// Keyword <VECTOR>
+	
+		if (next == "VECTOR") *vectorFile >> trash;		
 	}
 }

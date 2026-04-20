@@ -12,6 +12,7 @@ using namespace std;
 #include "Wire.h"
 #include "Gate.h"
 #include "Event.h"
+#pragma once
 
  class Circuit {
     public:
