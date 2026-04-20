@@ -12,6 +12,13 @@ using namespace std;
 
  class Circuit {
     public:
+        void simulate();
+        void addGate(Gate* g);
+        void addWire(Wire* w);
+        void setName();
+        string getName();
+    private:
         vector<Gate*> gates;
         vector<Wire*> wires;
+        string circuitName;
  }
