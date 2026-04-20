@@ -8,6 +8,7 @@
 using namespace std;
 #include <string>
 #include <vector>
+#pragma once
 
 class Gate;
 

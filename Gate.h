@@ -5,13 +5,6 @@
 #include "Wire.h"
 #pragma once
 
-<<<<<<< HEAD
-=======
-class Wire;
-
-enum value { INDETERMINATE = -1, LOW, HIGH };
-
->>>>>>> 1ef63a4cee7dbe08692d030b745d6fbec53cc5ff
 // Types of gates available
 enum GateType {
 	AND,
@@ -38,5 +31,5 @@ private:
 	GateType type;
 	int delay;
 	Wire* input1, * input2;
-Wire* output;
+	Wire* output;
 };
