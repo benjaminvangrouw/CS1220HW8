@@ -2,9 +2,8 @@
 // 03/31/26
 // CS1220 Final Project
 
+#include "Wire.h"
 #pragma once
-
-class Wire;
 
 // Types of gates available
 enum GateType {
