@@ -8,10 +8,11 @@
 #include <string>
 #include "Gate.h"
 #include "Wire.h"
+#include "Circuit.h"
 using namespace std;
 
-void parseCircuitFile (ifstream*);
-void parseVectorFile(ifstream*);
+void parseCircuitFile (ifstream*, Circuit*);
+void parseVectorFile(ifstream*, Circuit*);
 
 int main() {
 	
@@ -28,27 +29,32 @@ int main() {
 		ifstream circuitFile(baseFileName + ".txt");
 		ifstream vectorFile(baseFileName + "_v.txt");
 		if (!circuitFile.is_open() || !vectorFile.is_open()) cerr << "Error: One or more files were not found!" << endl;
-		parseCircuitFile(&circuitFile);
-		parseVectorFile(&vectorFile);
+		Circuit circuit();
+		parseCircuitFile(&circuitFile, &circuit);
+		parseVectorFile(&vectorFile, &circuit);
 		circuitFile.close();
 		vectorFile.close();
 	}	
 }
 
-void parseCircuitFile (ifstream* circuitFile) {
+void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 	
-	string line;
-	// While there are more lines in the file
-	while (getline(*circuitFile, line)) {
-		cout << line << endl;	
+	string next;
+	// While there are more characters in the file
+	while (*circuitFile >> next) {
+		if (next == "CIRCUIT") {
+			*circuitFile >> next;
+			circuit->setName(next);
+		}
+		
 	}
 }
 
-void parseVectorFile (ifstream *vectorFile) {
+void parseVectorFile (ifstream *vectorFile, Circuit* circuit) {
 	
-	string line;
-	// While there are more lines in the file
-	while (getline(*vectorFile, line)) {
-		cout << line << endl;
+	string next;
+	// While thre are more characters in the file
+	while (*vectorFile >> next)) {
+		
 	}
 }
