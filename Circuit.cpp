@@ -8,23 +8,14 @@
 #include "Circuit.h"
 
 
- void Circuit::addEvent(int wn, int t, value wv) {
+ void Circuit::addEvent(string wn, int t, value wv) {
     Event* e = new Event(wn, t, wv);
     eventsQueue.push(e);
  }
 
- void Circuit::simulate() {
-/*    value past;
-    value future;
-    bool causesChange;
 
 void Circuit::addGate(Gate* g) {
    gates.push_back(g);
-}
-
-void Circuit::addEvent(int wn, int t, value wv) {
-   Event* e = new Event(wn, t, wv);
-   eventsQueue.push(e);
 }
 
 void Circuit::simulate() {

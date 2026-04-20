@@ -50,8 +50,7 @@ void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 		}
 		// Keyword <INPUT> or <OUTPUT>
 		else if (next == "INPUT" || next == "OUTPUT") {
-			*circuitFile >> name;
-			*circuitFile >> index;
+			*circuitFile >> name >> index;
 			Wire newWire(index, name);
 			circuit->addWire(&newWire);
 		}
@@ -87,6 +86,16 @@ void parseVectorFile (ifstream *vectorFile, Circuit* circuit) {
 		string trash;
 		// Keyword <VECTOR>
 	
-		if (next == "VECTOR") *vectorFile >> trash;		
+		if (next == "VECTOR") *vectorFile >> trash;
+		// Keyword <INPUT>
+		else if (next == "INPUT") {
+			string name;
+			int time;
+			int stateInt;
+			value stateValue;
+			*vectorFile >> name >> time >> stateInt;
+			circuit->addEvent(name, time, (stateInt ? value::HIGH : value::LOW));
+		}
+		else cerr << "Invalid keyword: " << next << endl;		
 	}
 }

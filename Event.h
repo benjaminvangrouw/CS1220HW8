@@ -8,20 +8,20 @@
 class Event {
     public:
         Event(int wn, int t, value wv, int c = 0) {
-            wireNum = wn;
+            wireName = wn;
             time = t;
             wireVal = wv;
             count = c;
         }
 
-        int   getWireNum() { return wireNum; }
+        string   getWireName() { return wireName; }
         int   getTime()    { return time;    }
         value getWireVal() { return wireVal; }
         int   getCount()   { return count;   }
 
         friend bool operator<(const Event& e1, const Event& e2);
     private:
-        int   wireNum;
+        string wireName;
         int   time;
         value wireVal;
         int   count;
