@@ -7,8 +7,10 @@
 using namespace std;
 
 #include <vector>
+#include <queue>
 #include "Wire.h"
 #include "Gate.h"
+#include "Event.h"
 
  class Circuit {
     public:
@@ -20,5 +22,6 @@ using namespace std;
     private:
         vector<Gate*> gates;
         vector<Wire*> wires;
+        priority_queue<Event*> eventsQueue;
         string circuitName;
  }
