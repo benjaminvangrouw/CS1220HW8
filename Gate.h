@@ -31,5 +31,5 @@ private:
 	GateType type;
 	int delay;
 	Wire* input1, * input2;
-	Wire* output;
+Wire* output;
 };

@@ -1,8 +1,9 @@
-/******************************
- * 
- * 
- * 
- *****************************/
+/***************************************************
+ * Authors: David Hokuf and Benjamin Van Grouw
+ * Date: 04/20/2026
+ * CS1220 Final Project
+ * Team 2
+ ***************************************************/
 
 using namespace std;
 
@@ -15,13 +16,16 @@ using namespace std;
  class Circuit {
     public:
         void simulate();
-        void addGate(Gate* g);
-        void addWire(Wire* w);
-        void setName();
-        string getName();
+        void addGate(Gate* g)  { gates.push_back(g); }
+        void addWire(Wire* w)  { wires.push_back(w); }
+        void setName(string n) { circuitName = n;    }
+        void addEvent(int wn, int t, value wv);
+        
+        string getName() { return circuitName; }
+
     private:
         vector<Gate*> gates;
         vector<Wire*> wires;
         priority_queue<Event*> eventsQueue;
         string circuitName;
- }
+ };
