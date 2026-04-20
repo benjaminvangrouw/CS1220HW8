@@ -7,7 +7,7 @@
 
 #include "Circuit.h"
 
-<<<<<<< HEAD
+
  void Circuit::addEvent(int wn, int t, value wv) {
     Event* e = new Event(wn, t, wv);
     eventsQueue.push(e);
@@ -17,7 +17,7 @@
 /*    value past;
     value future;
     bool causesChange;
-=======
+
 void Circuit::addGate(Gate* g) {
    gates.push_back(g);
 }
@@ -28,12 +28,12 @@ void Circuit::addEvent(int wn, int t, value wv) {
 }
 
 void Circuit::simulate() {
-   value past;
+/*   value past;
    value future;
    bool causesChange;
    Event* e = eventsQueue.top();
    Wire* thisWire = wires.at(e->getWireNum());
->>>>>>> dc4cf121b2eaacb27517b5d05a454b64a0e73d33
+
     
    while (!eventsQueue.empty()) {
       e = eventsQueue.top();
@@ -51,14 +51,13 @@ void Circuit::simulate() {
          }
       }
 
-<<<<<<< HEAD
+
     wires.at(i)->setState(e->getWireVal());
-*/ 
-=======
+ 
       wires.at(1)->setState(e->getWireVal());
 
       eventsQueue.pop();
    }
->>>>>>> dc4cf121b2eaacb27517b5d05a454b64a0e73d33
+*/
 }
 
