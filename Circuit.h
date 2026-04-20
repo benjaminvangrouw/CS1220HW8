@@ -21,13 +21,9 @@ using namespace std;
         void addWire(Wire* w)  { wires.push_back(w); }
         void setName(string n) { circuitName = n;    }
         void addEvent(string wn, int t, value wv);
-<<<<<<< HEAD
 	Wire* getWirePtr(string wn);
 	Wire* getWire(int index) { return wires.at(index - 1); }        
-=======
-        void print();
-	    Wire* getWire(int index) { return wires.at(index - 1); }        
->>>>>>> 7b9e1d09e22f4a59a14a05f4c3d35d54640ddd0f
+        void print();     
         string getName() { return circuitName; }
     private:
         vector<Gate*> gates;
