@@ -4,10 +4,41 @@
  * *************************************/
 
 #include <iostream>
+#include <fstream>
+#include <string>
 #include "Gate.h"
 #include "Wire.h"
 using namespace std;
 
+void parseCircuitFile (ifstream*);
+void parseVectorFile(ifstream*);
+
 int main() {
-	cout << "Press <ENTER> only at prompt to quit program.\n Enter is the name of the circuit test file (base name only):" << endl;
+	
+	// Main while loop
+	while (1) {
+		
+		// Get input
+		cout << "Enter "quit" at prompt to quit program.\nEnter the name of the circuit test file (base name only): ";
+		string baseFileName = "";
+		cin >> baseFileName;
+		if (baseFileName == "quit") return 0;
+		
+		// Open files
+		ifstream circuitFile(baseFileName + ".txt");
+		ifstream vectorFile(baseFileName + "_v.txt");
+		if (!circuitFile.isOpen() || !vectorFile.isOpen()) cerr << "Error: One or more files were not found!" << endl;
+		parseCircuitFile(circuitFile);
+		parseVectorFile(vectorFile);
+		circuitFile.close();
+		vectorFile.close();
+	}	
+}
+
+void parseCircuitFile (ifstream* circuitFile) {
+
+}
+
+void parseVectorFile (ifstream * vectorFile) {
+
 }
