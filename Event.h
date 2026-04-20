@@ -7,18 +7,23 @@
 
 class Event {
     public:
-        Event(int wn, int t, value wv, int c) {
+        Event(int wn, int t, value wv, int c = 0) {
             wireNum = wn;
             time = t;
             wireVal = wv;
             count = c;
         }
 
+        int   getWireNum() { return wireNum; }
+        int   getTime()    { return time;    }
+        value getWireVal() { return wireVal; }
+        int   getCount()   { return count;   }
+
         friend bool operator<(const Event& e1, const Event& e2);
     private:
-        int wireNum;
-        int time;
+        int   wireNum;
+        int   time;
         value wireVal;
-        int count;
+        int   count;
 };
         

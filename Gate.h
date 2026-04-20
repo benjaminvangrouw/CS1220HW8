@@ -25,11 +25,12 @@ public:
 	Wire* getInput(int index) const;
 	Wire* getOutput() const;
 	value evaluate() const;
+	value evaluate(value wire1, value wire2) const;
 
 private:
 
 	GateType type;
 	int delay;
 	Wire* input1, * input2;
-Wire* output;
+	Wire* output;
 };

@@ -16,7 +16,26 @@
     eventsQueue.push(e);
  }
 
- void simulate() {
+ void Circuit::simulate() {
+    value past;
+    value future;
+    bool causesChange;
     
+    Event* e = eventsQueue.top();
+    eventsQueue.pop();
+
+    Wire* thisWire = wires.at(e->getWireNum());
+
+    //check if the event changes a future wire state
+    for (Gate* g : thisWire->getDrives()) {
+        past   = g->evaluate();
+        future = g->evaluate(e->getWireVal(), ); //FIXME
+        causesChange = (past != future);
+        if (causesChange) {
+            //queue new event
+        }
+    }
+
+    wires.at(i)->setState(e->getWireVal());
  }
 

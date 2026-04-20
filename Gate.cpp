@@ -24,44 +24,51 @@ Wire* Gate::getOutput() const {
 }
 
 // Evaluate the gate logic
-value Gate::evaluate() const {
+value Gate::evaluate(value wire1, value wire2) const {
+
+	value in1 = wire1;
+	value in2 = wire2;
 
 	switch (type) {
 		
 	case AND:
-		if (input1->getState() == HIGH && input2->getState() == HIGH) return HIGH;
-		else if (input1->getState() == LOW || input2->getState() == LOW) return LOW;
+		if (in1 == HIGH && in2 == HIGH) return HIGH;
+		else if (in1 == LOW || in2 == LOW) return LOW;
 		else return INDETERMINATE;
 		break;
 
 	case OR:
-		if (input1->getState() == LOW && input2->getState() == LOW) return LOW;
-		else if (input1->getState() == HIGH || input2->getState() == HIGH) return HIGH;
+		if (in1 == LOW && in2 == LOW) return LOW;
+		else if (in1 == HIGH || in2 == HIGH) return HIGH;
 		else return INDETERMINATE;
 		break;
 
 	case XOR:
-		if ((input1->getState() == HIGH && input2->getState() == LOW) || (input1->getState() == LOW && input2->getState() == HIGH)) return HIGH;
-		else if ((input1->getState() == LOW && input2->getState() == LOW) || (input1->getState() == HIGH && input2->getState() == HIGH)) return LOW;
+		if ((in1 == HIGH && in2 == LOW) || (in1 == LOW && in2 == HIGH)) return HIGH;
+		else if ((in1 == LOW && in2 == LOW) || (in1 == HIGH && in2 == HIGH)) return LOW;
 		else return INDETERMINATE;
 		break;
 
 	case NAND:
-		if (input1->getState() == HIGH && input2->getState() == HIGH) return LOW;
-		else if (input1->getState() == LOW || input2->getState() == LOW) return HIGH;
+		if (in1 == HIGH && in2 == HIGH) return LOW;
+		else if (in1 == LOW || in2 == LOW) return HIGH;
 		else return INDETERMINATE;
 		break;
 
 	case NOR:
-		if (input1->getState() == LOW && input2->getState() == LOW) return HIGH;
-		else if (input1->getState() == HIGH || input2->getState() == HIGH) return LOW;
+		if (in1 == LOW && in2 == LOW) return HIGH;
+		else if (in1 == HIGH || in2 == HIGH) return LOW;
 		else return INDETERMINATE;
 		break;
 
 	case XNOR:
-		if ((input1->getState() == HIGH && input2->getState() == LOW) || (input1->getState() == LOW && input2->getState() == HIGH)) return LOW;
-		else if ((input1->getState() == LOW && input2->getState() == LOW) || (input1->getState() == HIGH && input2->getState() == HIGH)) return HIGH;
+		if ((in1 == HIGH && in2 == LOW) || (in1 == LOW && in2 == HIGH)) return LOW;
+		else if ((in1 == LOW && in2 == LOW) || (in1 == HIGH && in2 == HIGH)) return HIGH;
 		else return INDETERMINATE;
 		break;
 	}
+}
+
+value Gate::evaluate() const {
+	evaluate(input1->getState(), input2->getState());
 }

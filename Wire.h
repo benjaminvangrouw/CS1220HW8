@@ -25,7 +25,7 @@ class Wire {
     public:
         Wire(int wi, string wn = "", value ws = value::INDETERMINATE);
 
-        void setState  (value ws)          { wireState = ws;              }
+        void setState  (value ws)          { wireState = ws;           }
         void setHistory(value h, int time) { wireHistory.push_back(h); }
         void setDrives (Gate* d)           { drives.push_back(d);      }
         

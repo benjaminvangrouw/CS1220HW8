@@ -12,6 +12,7 @@
 bool operator<(const Event& e1, const Event& e2) {
     if (e1.time == e2.time) {
         return e1.count > e2.count;
+        //FIXME make count increment somehow
     }
 
     return e1.time > e2.time;
