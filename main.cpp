@@ -46,7 +46,7 @@ void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 			*circuitFile >> next;
 			circuit->setName(next);
 		}
-		
+		else if (next == "INPUT")		
 	}
 }
 
