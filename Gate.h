@@ -26,6 +26,7 @@ public:
 	Wire* getOutput() const;
 	value evaluate() const;
 	value evaluate(value wire1, value wire2) const;
+	int getWireIndex(Wire* wp);
 
 private:
 
