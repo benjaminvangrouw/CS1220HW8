@@ -36,9 +36,19 @@ int main() {
 }
 
 void parseCircuitFile (ifstream* circuitFile) {
-
+	
+	string line;
+	// While there are more lines in the file
+	while (getline(*circuitFile, line)) {
+		cout << line << endl;	
+	}
 }
 
-void parseVectorFile (ifstream * vectorFile) {
-
+void parseVectorFile (ifstream *vectorFile) {
+	
+	string line;
+	// While there are more lines in the file
+	while (getline(*vectorFile, line)) {
+		cout << line << endl;
+	}
 }
