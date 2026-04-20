@@ -21,6 +21,10 @@ class Event {
         int   getTime()    { return time;    }
         value getWireVal() { return wireVal; }
         int   getCount()   { return count;   }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7b9e1d09e22f4a59a14a05f4c3d35d54640ddd0f
         friend bool operator<(const Event& e1, const Event& e2);
     private:
         string wireName;
