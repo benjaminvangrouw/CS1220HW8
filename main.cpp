@@ -53,14 +53,25 @@ void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 			*circuitFile >> name;
 			*circuitFile >> index;
 			Wire newWire(index, name);
-			if (next == "INPUT") {
-				circuit->addInput(&newWire);
-				return;
-			}
-			circuit->addOutput(&newWire);
+			circuit->addWire(&newWire);
 		}
 		// Keyword <AND> <OR> <XOR> <NAND> <NOR> <XNOR>
-		
+		int delay;
+		int input1;
+		int input2;
+		int output;
+		GateType type;
+		*circuitFile >> delay;
+		circuitFile->ignore();
+		*circuitFile >> input1 >> input2 >> output;
+		if (next == "AND") type = GateType::AND;
+		else if (next == "OR") type = GateType::OR;
+		else if (next == "XOR") type = GateType::XOR;
+		else if (next == "NAND") type = GateType::NAND;
+		else if (next == "NOR") type = GateType::NOR;
+		else if (next == "XNOR") type = GateType::XNOR;
+		Gate newGate(type, delay, circuit->getWire(input1), circuit->getWire(input2), circuit->getWire(output));
+		circuit->addGate(&newGate);
 			
 	}
 }
