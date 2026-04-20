@@ -19,7 +19,7 @@ int main() {
 	while (1) {
 		
 		// Get input
-		cout << "Enter "quit" at prompt to quit program.\nEnter the name of the circuit test file (base name only): ";
+		cout << "Enter <quit> at prompt to quit program.\nEnter the name of the circuit test file (base name only): ";
 		string baseFileName = "";
 		cin >> baseFileName;
 		if (baseFileName == "quit") return 0;
@@ -27,9 +27,9 @@ int main() {
 		// Open files
 		ifstream circuitFile(baseFileName + ".txt");
 		ifstream vectorFile(baseFileName + "_v.txt");
-		if (!circuitFile.isOpen() || !vectorFile.isOpen()) cerr << "Error: One or more files were not found!" << endl;
-		parseCircuitFile(circuitFile);
-		parseVectorFile(vectorFile);
+		if (!circuitFile.is_open() || !vectorFile.is_open()) cerr << "Error: One or more files were not found!" << endl;
+		parseCircuitFile(&circuitFile);
+		parseVectorFile(&vectorFile);
 		circuitFile.close();
 		vectorFile.close();
 	}	
