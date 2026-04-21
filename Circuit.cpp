@@ -16,14 +16,23 @@ void Circuit::addEvent(string wn, int t, value wv) {
 void Circuit::print() {
    unsigned int timeIntervals = 0;
    
-   cout << circuitName << endl;
+   cout << circuitName;
 
    for (Wire* w : wires) {
-      cout << w->getName() << " |";
+      cout << endl << w->getName() << " |";
       w->printHistory();
       if (++timeIntervals == 60) { break; }      
    }
 
+   cout << "\n  ";
+
+   for (int i = 0; i < timeIntervals; i++) {
+      cout << "_";
+   }
+
+   for (int i = 0; i < timeIntervals; i++) {
+      cout << "";
+   }
 
 }
 
