@@ -13,7 +13,7 @@ enum GateType {
 	NAND,
 	NOR,
 	XNOR,
-
+	NOT,
 };
 
 class Gate {
