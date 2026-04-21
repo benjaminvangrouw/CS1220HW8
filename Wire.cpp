@@ -14,6 +14,10 @@ Wire::Wire(int wi, string wn, value ws) {
     wireState = ws;
 }
 
+void Wire::setState  (value ws, int time) {
+    wireHistory.push_back(ws);
+}
+
 void Wire::printHistory() const {
     for (value i : wireHistory) {
         if (i == -1) {

@@ -34,6 +34,8 @@ int main() {
 		parseVectorFile(&vectorFile, &circuit);
 		circuitFile.close();
 		vectorFile.close();
+		circuit.simulate();
+		circuit.print();
 	}	
 }
 
@@ -50,7 +52,8 @@ void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 		}
 		// Keyword <INPUT> or <OUTPUT>
 		else if (next == "INPUT" || next == "OUTPUT") {
-			*circuitFile >> name >> index;
+			*circuitFile >> name;
+			*circuitFile >> index;
 			Wire newWire(index, name);
 			circuit->addWire(&newWire);
 		}
@@ -86,7 +89,7 @@ void parseVectorFile (ifstream *vectorFile, Circuit* circuit) {
 		string trash;
 		// Keyword <VECTOR>
 	
-		if (next == "VECTOR") *vectorFile >> trash;
+		if (next == "VECTOR") *vectorFile >> trash;		
 		// Keyword <INPUT>
 		else if (next == "INPUT") {
 			string name;

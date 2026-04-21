@@ -4,10 +4,13 @@
  * CS1220 Final Project
  * Team 2
  ***************************************************/
+#include "Wire.h"
+#include "Gate.h"
+#pragma once
 
 class Event {
     public:
-        Event(int wn, int t, value wv, int c = 0) {
+        Event(string wn, int t, value wv, int c = 0) {
             wireName = wn;
             time = t;
             wireVal = wv;

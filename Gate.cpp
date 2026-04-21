@@ -77,9 +77,12 @@ value Gate::evaluate(value wire1, value wire2) const {
 		if (in1 == HIGH) return LOW;
 		if (in1 == LOW) return HIGH;
 		else return INDETERMINATE;
+		break;
 	}
+	return INDETERMINATE;
 }
 
 value Gate::evaluate() const {
-	evaluate(input1->getState(), input2->getState());
+	return evaluate(input1->getState(), input2->getState());
+	
 }
