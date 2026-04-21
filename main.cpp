@@ -48,6 +48,7 @@ void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 		// Keyword <CIRCUIT>
 		if (next == "CIRCUIT") {
 			*circuitFile >> next;
+			cout << next;
 			circuit->setName(next);
 		}
 		// Keyword <INPUT> or <OUTPUT>

@@ -38,6 +38,7 @@ void Circuit::print() {
 
 Wire* Circuit::getWirePtr(string wn) {
 	for (int i = 0; i < wires.size(); i++) {
+      cout << wires.at(i)->getName();
 		if (wires.at(i)->getName() == wn) return wires.at(i);
 	}
 	return nullptr;
@@ -48,6 +49,7 @@ void Circuit::simulate() {
    value future;
    bool causesChange;
    Event* e = eventsQueue.top();
+   cout << e->getWireName();
    Wire* thisWire = getWirePtr(e->getWireName());
     
    while (!eventsQueue.empty()) {
