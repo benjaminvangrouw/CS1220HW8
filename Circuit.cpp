@@ -7,28 +7,23 @@
 
 #include "Circuit.h"
 
-
-<<<<<<< HEAD
- void Circuit::addEvent(string wn, int t, value wv) {
-    Event* e = new Event(wn, t, wv);
-    eventsQueue.push(e);
- }
-
-=======
 void Circuit::addEvent(int wn, int t, value wv) {
    Event* e = new Event(wn, t, wv);
    eventsQueue.push(e);
 }
 
-void Circuit::simulate() {
-   value past;
-   value future;
-   bool causesChange;
-}
->>>>>>> ad8c6ae78e1ab6a2a4df76c17010349ff242f095
+void Circuit::print() {
+   unsigned int timeIntervals = 0;
+   
+   cout << circuitName << endl;
 
-void Circuit::addGate(Gate* g) {
-   gates.push_back(g);
+   for (Wire* w : wires) {
+      cout << w->getName() << " |";
+      w->printHistory();
+      if (++timeIntervals == 60) { break; }      
+   }
+
+
 }
 
 void Circuit::simulate() {
@@ -52,7 +47,7 @@ void Circuit::simulate() {
          
          if (causesChange) {
             //queue new event
-            addEvent(thisWire->getIndex(), e->getTime(), future);
+            addEvent(thisWire->getIndex(), e->getTime() + g->getDelay(), future);
          }
       }
 
