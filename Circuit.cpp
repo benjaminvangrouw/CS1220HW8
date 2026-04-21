@@ -7,17 +7,6 @@
 
 #include "Circuit.h"
 
-<<<<<<< HEAD
- void Circuit::addEvent(int wn, int t, value wv) {
-    Event* e = new Event(wn, t, wv);
-    eventsQueue.push(e);
- }
-
- void Circuit::simulate() {
-/*    value past;
-    value future;
-    bool causesChange;
-=======
 void Circuit::addGate(Gate* g) {
    gates.push_back(g);
 }
@@ -33,7 +22,6 @@ void Circuit::simulate() {
    bool causesChange;
    Event* e = eventsQueue.top();
    Wire* thisWire = wires.at(e->getWireNum());
->>>>>>> dc4cf121b2eaacb27517b5d05a454b64a0e73d33
     
    while (!eventsQueue.empty()) {
       e = eventsQueue.top();
@@ -44,21 +32,18 @@ void Circuit::simulate() {
          past = g->evaluate();
 
          //hypothetical evaluation of gate with wire's new value
-         future = g->evaluate(e->getWireVal(), g->getInput(!(thisWire->getState()))->getState());
+         future = g->evaluate(e->getWireVal(), g->getInput(!(g->getWireIndex(thisWire)))->getState());
          causesChange = (past != future);
+         
          if (causesChange) {
             //queue new event
+            addEvent(thisWire->getIndex(), e->getTime(), future);
          }
       }
 
-<<<<<<< HEAD
-    wires.at(i)->setState(e->getWireVal());
-*/ 
-=======
       wires.at(1)->setState(e->getWireVal());
 
       eventsQueue.pop();
    }
->>>>>>> dc4cf121b2eaacb27517b5d05a454b64a0e73d33
 }
 
