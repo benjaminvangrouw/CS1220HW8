@@ -1,5 +1,5 @@
 /****************************************
- * Authors: Benjmain Van Grouw and David Hokuf
+ * Authors: Benjamin Van Grouw and David Hokuf
  * Date:
  * *************************************/
 
