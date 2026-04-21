@@ -37,6 +37,7 @@ void Circuit::print() {
 }
 
 Wire* Circuit::getWirePtr(string wn) {
+	cout << "entering getWirePtr" << endl;
 	for (int i = 0; i < wires.size(); i++) {
       cout << wires.at(i)->getName();
 		if (wires.at(i)->getName() == wn) return wires.at(i);
