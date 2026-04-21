@@ -53,7 +53,7 @@ void Circuit::simulate() {
          }
       }
 
-      wires.at(1)->setState(e->getWireVal());
+      thisWire->setState(e->getWireVal());
 
       eventsQueue.pop();
    }
