@@ -23,7 +23,7 @@ class Wire {
         vector<Gate*> drives;
         int lastTimeChange = 0;
     public:
-        Wire(int wi, string wn = "", value ws = value::INDETERMINATE);
+        Wire(int wi, string wn, value ws = value::INDETERMINATE);
 
         void setState  (value ws, int time);
         void setDrives (Gate* d)            { drives.push_back(d);      }

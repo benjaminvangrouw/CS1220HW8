@@ -11,8 +11,8 @@
 #include "Circuit.h"
 using namespace std;
 
-void parseCircuitFile (ifstream*, Circuit*);
-void parseVectorFile(ifstream*, Circuit*);
+void parseCircuitFile (string, Circuit*);
+void parseVectorFile(string, Circuit*);
 
 int main() {
 	
@@ -30,8 +30,8 @@ int main() {
 		ifstream vectorFile(baseFileName + "_v.txt");
 		if (!circuitFile.is_open() || !vectorFile.is_open()) cerr << "Error: One or more files were not found!" << endl;
 		Circuit circuit;
-		parseCircuitFile(&circuitFile, &circuit);
-		parseVectorFile(&vectorFile, &circuit);
+		parseCircuitFile(baseFileName, &circuit);
+		parseVectorFile(baseFileName, &circuit);
 		circuitFile.close();
 		vectorFile.close();
 		circuit.simulate();
@@ -39,22 +39,25 @@ int main() {
 	}	
 }
 
-void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
+void parseCircuitFile (string fileName, Circuit* circuit) {
 	
+	ifstream circuitFile(fileName + ".txt");
 	string next, name, trash;
 	int index;
 	// While there are more characters in the file
-	while (*circuitFile >> next) {
+	while (circuitFile >> next) {
+		cout << next << endl;
 		// Keyword <CIRCUIT>
 		if (next == "CIRCUIT") {
-			*circuitFile >> next;
+			circuitFile >> next;
 			circuit->setName(next);
 		}
 		// Keyword <INPUT> or <OUTPUT>
 		else if (next == "INPUT" || next == "OUTPUT") {
-			*circuitFile >> name;
-			*circuitFile >> index;
+			circuitFile >> name >> index;
+			cout << name << " " << index << endl;
 			Wire newWire(index, name);
+			cout << newWire.getName() << endl;
 			circuit->addWire(&newWire);
 		}
 		else {
@@ -64,9 +67,7 @@ void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 			int input2;
 			int output;
 			GateType type;
-			*circuitFile >> delay;
-			*circuitFile >> trash;
-			*circuitFile >> input1 >> input2 >> output;
+			circuitFile >> delay >> trash >> input1 >> input2 >> output;
 			if (next == "AND") type = GateType::AND;
 			else if (next == "OR") type = GateType::OR;
 			else if (next == "XOR") type = GateType::XOR;
@@ -81,22 +82,23 @@ void parseCircuitFile (ifstream* circuitFile, Circuit* circuit) {
 	}
 }
 
-void parseVectorFile (ifstream *vectorFile, Circuit* circuit) {
+void parseVectorFile (string fileName, Circuit* circuit) {
 	
+	ifstream vectorFile(fileName + "_v.txt");
 	string next;
 	// While thre are more characters in the file
-	while (*vectorFile >> next) {
+	while (vectorFile >> next) {
 		string trash;
 		// Keyword <VECTOR>
 	
-		if (next == "VECTOR") *vectorFile >> trash;		
+		if (next == "VECTOR") vectorFile >> trash;		
 		// Keyword <INPUT>
 		else if (next == "INPUT") {
 			string name;
 			int time;
 			int stateInt;
 			value stateValue;
-			*vectorFile >> name >> time >> stateInt;
+			vectorFile >> name >> time >> stateInt;
 			circuit->addEvent(name, time, (stateInt ? value::HIGH : value::LOW));
 		}
 		else cerr << "Invalid keyword: " << next << endl;		
