@@ -2,7 +2,7 @@
 // 03/31/26
 // CS1220 Final Project
 
-#include <Gate.h>
+#include "Gate.h"
 
 Gate::Gate(GateType type, int delay, Wire* input1, Wire* input2, Wire* output) {
     this->type   = type;
