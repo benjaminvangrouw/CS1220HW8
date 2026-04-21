@@ -8,7 +8,7 @@
  #include <iostream>
 #include "Circuit.h"
 
-void Circuit::addEvent(int wn, int t, value wv) {
+void Circuit::addEvent(string wn, int t, value wv) {
    Event* e = new Event(wn, t, wv);
    eventsQueue.push(e);
 }
@@ -32,11 +32,11 @@ void Circuit::simulate() {
    value future;
    bool causesChange;
    Event* e = eventsQueue.top();
-   Wire* thisWire = wires.at(e->getWireName());
+   Wire* thisWire = getWirePtr(e->getWireName());
     
    while (!eventsQueue.empty()) {
       e = eventsQueue.top();
-      thisWire = wires.at(e->getWireName());
+      thisWire = getWirePtr(e->getWireName());
 
       //check if the event changes a future wire state
       for (Gate* g : thisWire->getDrives()) {
