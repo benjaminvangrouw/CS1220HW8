@@ -23,6 +23,13 @@ Wire* Gate::getOutput() const {
 	return output;
 }
 
+int Gate::getWireIndex(Wire* wp) {
+	if (wp->getIndex() == input2->getIndex()) {
+		return 1;
+	}
+	else { return 0; }
+}
+
 // Evaluate the gate logic
 value Gate::evaluate(value wire1, value wire2) const {
 
