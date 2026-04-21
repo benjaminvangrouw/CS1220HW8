@@ -21,12 +21,11 @@ class Wire {
         int           wireIndex;
         vector<value> wireHistory;
         vector<Gate*> drives;
-
+        int lastTimeChange = 0;
     public:
         Wire(int wi, string wn = "", value ws = value::INDETERMINATE);
 
         void setState  (value ws, int time);
-        void setHistory(value h, int time)  { wireHistory.push_back(h); }
         void setDrives (Gate* d)            { drives.push_back(d);      }
         
         value         getState()     const { return wireState; }
