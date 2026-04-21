@@ -36,6 +36,12 @@ void Circuit::print() {
 
 }
 
+Wire* Circuit::getWirePtr(string wn) {
+	for (int i = 0; i < wires.size(); i++) {
+		if (wires.at(i)->getName() == wn) return wires.at(i);
+	}
+}
+		
 void Circuit::simulate() {
    value past;
    value future;
