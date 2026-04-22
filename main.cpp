@@ -134,7 +134,6 @@ int main() {
 		int index;
 		// While there are more characters in the file
 		while (circuitFile >> next) {
-			cout << next << endl;
 			// Keyword <CIRCUIT>
 			if (next == "CIRCUIT") {
 				circuitFile >> next;
@@ -143,9 +142,7 @@ int main() {
 			// Keyword <INPUT> or <OUTPUT>
 			else if (next == "INPUT" || next == "OUTPUT") {
 				circuitFile >> name >> index;
-				cout << name << " " << index << endl;
 				Wire *newWire = new Wire(index, name);
-				cout << newWire->getName() << endl;
 				circuit->addWire(newWire);
 			}
 			else {

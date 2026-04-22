@@ -35,13 +35,8 @@ void Circuit::print() {
 }
 
 Wire* Circuit::getWirePtr(string wn) {
-	cout << "entering getWirePtr" << endl;
 	for (int i = 0; i < wires.size(); i++) {
-	cout << "entered for loop" << endl;
-	cout << "name: " << wires.at(i)->getName() << endl;	
 	if (wires.at(i)->getName() == wn) return wires.at(i);
-	cout << "wn: " << wn << "current wire: " << wires.at(i)->getName() << endl;
-      cout << wires.at(i)->getName();
 		if (wires.at(i)->getName() == wn) return wires.at(i);
 	}
 	return nullptr;
@@ -52,7 +47,6 @@ void Circuit::simulate() {
    value future;
    bool causesChange;
    Event e = eventsQueue.top();
-   cout << e.getWireName();
    Wire* thisWire = getWirePtr(e.getWireName());
     
    while (!eventsQueue.empty()) {
