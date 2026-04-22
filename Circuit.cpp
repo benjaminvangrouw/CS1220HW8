@@ -9,7 +9,7 @@
 #include "Circuit.h"
 
 void Circuit::addEvent(string wn, int t, value wv) {
-   Event* e = new Event(wn, t, wv);
+   Event e(wn, t, wv);
    eventsQueue.push(e);
 }
 
@@ -51,29 +51,29 @@ void Circuit::simulate() {
    value past;
    value future;
    bool causesChange;
-   Event* e = eventsQueue.top();
-   cout << e->getWireName();
-   Wire* thisWire = getWirePtr(e->getWireName());
+   Event e = eventsQueue.top();
+   cout << e.getWireName();
+   Wire* thisWire = getWirePtr(e.getWireName());
     
    while (!eventsQueue.empty()) {
       e = eventsQueue.top();
-      thisWire = getWirePtr(e->getWireName());
+      thisWire = getWirePtr(e.getWireName());
 
       //check if the event changes a future wire state
       for (Gate* g : thisWire->getDrives()) {
          past = g->evaluate();
 
          //hypothetical evaluation of gate with wire's new value
-         future = g->evaluate(e->getWireVal(), g->getInput(!(g->getWireIndex(thisWire)))->getState());
+         future = g->evaluate(e.getWireVal(), g->getInput(!(g->getWireIndex(thisWire)))->getState());
          causesChange = (past != future);
          
          if (causesChange) {
             //queue new event
-            addEvent(thisWire->getName(), e->getTime() + g->getDelay(), future);
+            addEvent(thisWire->getName(), e.getTime() + g->getDelay(), future);
          }
       }
 
-      thisWire->setState(e->getWireVal(), e->getTime());
+      thisWire->setState(e.getWireVal(), e.getTime());
 
       eventsQueue.pop();
    }
