@@ -32,6 +32,5 @@ class Wire {
         string        getName()      const { return wireName;  }
         int           getIndex()     const { return wireIndex; }
         vector<Gate*> getDrives()    const { return drives;    }
-
         void   printHistory() const;
 };

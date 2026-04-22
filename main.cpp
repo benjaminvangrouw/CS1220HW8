@@ -49,7 +49,8 @@ void parseCircuitFile (string fileName, Circuit* circuit) {
 		cout << next << endl;
 		// Keyword <CIRCUIT>
 		if (next == "CIRCUIT") {
-			circuitFile >> next;
+			*circuitFile >> next;
+			cout << next;
 			circuit->setName(next);
 		}
 		// Keyword <INPUT> or <OUTPUT>
@@ -143,9 +144,9 @@ int main() {
 			else if (next == "INPUT" || next == "OUTPUT") {
 				circuitFile >> name >> index;
 				cout << name << " " << index << endl;
-				Wire newWire(index, name);
-				cout << newWire.getName() << endl;
-				circuit->addWire(&newWire);
+				Wire *newWire = new Wire(index, name);
+				cout << newWire->getName() << endl;
+				circuit->addWire(newWire);
 			}
 			else {
 				// Keyword <AND> <OR> <XOR> <NAND> <NOR> <XNOR> <NOT>
@@ -163,8 +164,8 @@ int main() {
 				else if (next == "NOT") type = GateType::NOT;
 				else if (next == "XNOR") type = GateType::XNOR;
 				else cerr << "Invalid keyword in file: " << next << endl;
-				Gate newGate(type, delay, circuit->getWire(input1), circuit->getWire(input2), circuit->getWire(output));
-				circuit->addGate(&newGate);
+				Gate *newGate = new Gate(type, delay, circuit->getWire(input1), circuit->getWire(input2), circuit->getWire(output));
+				circuit->addGate(newGate);
 			}
 		}
 		// While thre are more characters in the file
