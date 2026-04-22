@@ -11,8 +11,7 @@
 Wire::Wire(int wi, string wn, value ws) {
     wireIndex = wi;
     wireName = wn;
-    wireState = ws;
-    setState(INDETERMINATE, lastTimeChange);
+    setState(ws, lastTimeChange);
 }
 
 void Wire::setState  (value ws, int time) {

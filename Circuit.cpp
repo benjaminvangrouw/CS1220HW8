@@ -24,15 +24,13 @@ void Circuit::print() {
       if (++timeIntervals == 60) { break; }      
    }
 
-   cout << "\n  ";
+   cout << "\n   ";
 
    for (int i = 0; i < timeIntervals; i++) {
-      cout << "_";
+      cout << "0    5    ";
    }
 
-   for (int i = 0; i < timeIntervals; i++) {
-      cout << "";
-   }
+   cout << endl;
 
 }
 

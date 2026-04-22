@@ -10,11 +10,11 @@
 
 class Event {
     public:
-        Event(string wn, int t, value wv, int c = 0) {
+        Event(string wn, int t, value wv) {
             wireName = wn;
             time = t;
             wireVal = wv;
-            count = c;
+            count = arrivalTime++;
         }
 
         string getWireName() { return wireName; }
@@ -23,9 +23,10 @@ class Event {
         int    getCount()   { return count;   }
         friend bool operator<(const Event& e1, const Event& e2);
     private:
-        string wireName;
-        int   time;
-        value wireVal;
-        int   count;
+        string     wireName;
+        int        time;
+        value      wireVal;
+        int        count;
+        static int arrivalTime;
 };
         
