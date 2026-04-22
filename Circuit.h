@@ -26,8 +26,8 @@ using namespace std;
         void print();     
         string getName() { return circuitName; }
     private:
-        vector<Gate*> gates;
-        vector<Wire*> wires;
+        vector<Gate*> gates = {};
+        vector<Wire*> wires = {};
         priority_queue<Event*> eventsQueue;
         string circuitName;
  };
