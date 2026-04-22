@@ -21,7 +21,7 @@ class Wire {
         int           wireIndex;
         vector<value> wireHistory;
         vector<Gate*> drives;
-        int lastTimeChange = 0;
+        int lastTimeChange;
     public:
         Wire(int wi, string wn, value ws = value::INDETERMINATE);
 
