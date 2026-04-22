@@ -166,6 +166,7 @@ int main() {
 				else cerr << "Invalid keyword in file: " << next << endl;
 				Gate *newGate = new Gate(type, delay, circuit->getWire(input1), circuit->getWire(input2), circuit->getWire(output));
 				circuit->addGate(newGate);
+
 			}
 		}
 		// While thre are more characters in the file

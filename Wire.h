@@ -5,9 +5,9 @@
 * Team 2
 **********************************************/
 
-using namespace std;
 #include <string>
 #include <vector>
+using namespace std;
 #pragma once
 
 class Gate;
@@ -26,7 +26,7 @@ class Wire {
         Wire(int wi, string wn, value ws = value::INDETERMINATE);
 
         void setState  (value ws, int time);
-        void setDrives (Gate* d)            { drives.push_back(d);      }
+        void setDrives (Gate* d)           { drives.push_back(d); }
         
         value         getState()     const { return wireState; }
         string        getName()      const { return wireName;  }
