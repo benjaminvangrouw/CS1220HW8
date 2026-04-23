@@ -30,4 +30,5 @@ using namespace std;
         vector<Wire*> wires = {};
         priority_queue<Event> eventsQueue;
         string circuitName;
+        int timeOfLastEvent;
  };
