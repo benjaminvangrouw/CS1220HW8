@@ -91,6 +91,6 @@ int main() {
 	circuitFile.close();
 	vectorFile.close();
 	circuit->simulate();
-	circuit->print();
+	circuit->print(circuit->getTimeOfLastEvent());
 	delete circuit;
 }
