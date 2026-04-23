@@ -57,9 +57,16 @@ int main() {
 			else if (next == "NOT") type = GateType::NOT;
 			else if (next == "XNOR") type = GateType::XNOR;
 			else cerr << "Invalid keyword in file: " << next << endl;
-			Gate *newGate = new Gate(type, delay, circuit->getWire(input1), circuit->getWire(input2), circuit->getWire(output));
-			circuit->getWire(input1)->setDrives(newGate);
-			circuit->getWire(input2)->setDrives(newGate);
+			Gate* newGate;
+			if (next == "NOT") {
+				newGate = new Gate(type, delay, circuit->getWire(input1), new Wire(0, " "), circuit->getWire(input2));
+				circuit->getWire(input1)->setDrives(newGate);
+			}
+			else {
+				newGate = new Gate(type, delay, circuit->getWire(input1), circuit->getWire(input2), circuit->getWire(output));
+				circuit->getWire(input1)->setDrives(newGate);
+				circuit->getWire(input2)->setDrives(newGate);
+			}
 			circuit->addGate(newGate);
 
 		}
