@@ -3,24 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\Anonymous Cow\\CS1220HW8\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|C:\\Users\\Anonymous Cow\\CS1220HW8\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|solutionrelative:main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|C:\\Users\\Anonymous Cow\\CS1220HW8\\Circuit.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|solutionrelative:Circuit.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|C:\\Users\\Anonymous Cow\\CS1220HW8\\Circuit.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|solutionrelative:Circuit.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|C:\\Users\\Anonymous Cow\\CS1220HW8\\Event.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|solutionrelative:Event.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|C:\\Users\\Anonymous Cow\\CS1220HW8\\Gate.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|solutionrelative:Gate.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|C:\\Users\\Anonymous Cow\\CS1220HW8\\Wire.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|solutionrelative:Wire.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|C:\\Users\\Anonymous Cow\\CS1220HW8\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|solutionrelative:main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|C:\\Users\\Anonymous Cow\\CS1220HW8\\Circuit.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{3BC7CE66-CB38-67F5-B608-68C5650797F0}|HW8.vcxproj|solutionrelative:Circuit.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.50.35717\\include\\vector||{3B902123-F8A7-4915-9F01-361F908088D0}|"
@@ -37,7 +41,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Bookmark",
@@ -45,7 +49,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
+              "Title": "Gate.cpp",
+              "DocumentMoniker": "C:\\Users\\Anonymous Cow\\CS1220HW8\\Gate.cpp",
+              "RelativeDocumentMoniker": "Gate.cpp",
+              "ToolTip": "C:\\Users\\Anonymous Cow\\CS1220HW8\\Gate.cpp",
+              "RelativeToolTip": "Gate.cpp",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-04-23T20:36:34.175Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "vector",
               "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.50.35717\\include\\vector",
               "RelativeDocumentMoniker": "..\\..\\..\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.50.35717\\include\\vector",
@@ -53,12 +70,11 @@
               "RelativeToolTip": "..\\..\\..\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.50.35717\\include\\vector",
               "ViewState": "AgIAAIAIAAAAAAAAAAAhwIsIAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-04-23T19:46:29.027Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-23T19:46:29.027Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Wire.h",
               "DocumentMoniker": "C:\\Users\\Anonymous Cow\\CS1220HW8\\Wire.h",
               "RelativeDocumentMoniker": "Wire.h",
@@ -70,7 +86,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "Wire.cpp",
               "DocumentMoniker": "C:\\Users\\Anonymous Cow\\CS1220HW8\\Wire.cpp",
               "RelativeDocumentMoniker": "Wire.cpp",
@@ -78,12 +94,11 @@
               "RelativeToolTip": "Wire.cpp",
               "ViewState": "AgIAAAwAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-04-22T22:55:58.624Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-22T22:55:58.624Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "Circuit.h",
               "DocumentMoniker": "C:\\Users\\Anonymous Cow\\CS1220HW8\\Circuit.h",
               "RelativeDocumentMoniker": "Circuit.h",
@@ -96,7 +111,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "Event.cpp",
               "DocumentMoniker": "C:\\Users\\Anonymous Cow\\CS1220HW8\\Event.cpp",
               "RelativeDocumentMoniker": "Event.cpp",
@@ -109,26 +124,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Circuit.cpp",
               "DocumentMoniker": "C:\\Users\\Anonymous Cow\\CS1220HW8\\Circuit.cpp",
               "RelativeDocumentMoniker": "Circuit.cpp",
               "ToolTip": "C:\\Users\\Anonymous Cow\\CS1220HW8\\Circuit.cpp",
               "RelativeToolTip": "Circuit.cpp",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAACYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAhwA0AAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-04-21T15:18:50.907Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "main.cpp",
               "DocumentMoniker": "C:\\Users\\Anonymous Cow\\CS1220HW8\\main.cpp",
               "RelativeDocumentMoniker": "main.cpp",
               "ToolTip": "C:\\Users\\Anonymous Cow\\CS1220HW8\\main.cpp",
               "RelativeToolTip": "main.cpp",
-              "ViewState": "AgIAACEAAAAAAAAAAAAhwDsAAAARAAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAhwEoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-04-21T15:12:15.886Z",
               "EditorCaption": ""
