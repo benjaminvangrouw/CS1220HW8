@@ -11,14 +11,19 @@
 Wire::Wire(int wi, string wn, value ws) {
     wireIndex = wi;
     wireName = wn;
+    lastTimeChange = 0;
+    wireHistory.push_back(value::INDETERMINATE);
     setState(ws, lastTimeChange);
-    lastTimeChange;
 }
 
 void Wire::setState  (value ws, int time) {
-    for (lastTimeChange; lastTimeChange < time; lastTimeChange++) {
-        wireHistory.push_back(wireHistory.at(lastTimeChange));
+//    for (lastTimeChange; lastTimeChange <= time; lastTimeChange++) {
+//        wireHistory.push_back(wireHistory.at(lastTimeChange));
+//    }
+    if (wireHistory.size() <= time) {
+        wireHistory.resize(time + 1, wireHistory.back());
     }
+    
     wireHistory.at(time) = ws;
     wireState = ws;
 }

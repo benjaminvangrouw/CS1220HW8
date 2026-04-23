@@ -71,11 +71,12 @@ void Circuit::simulate() {
          
          if (causesChange) {
             //queue new event
-            addEvent(thisWire->getName(), e.getTime() + g->getDelay(), future);
+            addEvent(g->getOutput()->getName(), e.getTime() + g->getDelay(), future);
          }
       }
 
       thisWire->setState(e.getWireVal(), e.getTime());
+
 
       eventsQueue.pop();
    }
