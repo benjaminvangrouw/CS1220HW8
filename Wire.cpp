@@ -25,7 +25,9 @@ void Wire::setState  (value ws, int time) {
     wireState = ws;
 }
 
-void Wire::printHistory() const {
+void Wire::printHistory(int timeOfLastEvent) {
+    setState(wireHistory.back(), timeOfLastEvent);
+    
     for (value i : wireHistory) {
         if (i == -1) {
             cout << "X";

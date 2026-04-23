@@ -25,6 +25,7 @@ using namespace std;
 	    Wire* getWire(int index) { return wires.at(index - 1); }        
         void print();     
         string getName() { return circuitName; }
+        int getTimeOfLastEvent() { return timeOfLastEvent; }
     private:
         vector<Gate*> gates = {};
         vector<Wire*> wires = {};
