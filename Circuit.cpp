@@ -19,7 +19,7 @@ void Circuit::addEvent(string wn, int t, value wv) {
    eventsQueue.push(e);
 }
 
-void Circuit::print() {
+void Circuit::print(int TOLE) {
    unsigned int timeIntervals = 0;
    
    cout << circuitName;
@@ -33,8 +33,14 @@ void Circuit::print() {
 
    cout << "\n   ";
 
-   for (int i = 0; i < timeIntervals; i++) {
-      cout << "0    5    ";
+   for (int i = 0; i <= TOLE; i++) {
+      cout << i % 10;
+   }
+
+   cout << endl << "   ";
+
+   for (int i = 0; i <= (TOLE / 10); i++) {
+      cout << i << "         ";
    }
 
    cout << endl;

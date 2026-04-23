@@ -23,7 +23,7 @@ using namespace std;
         void addEvent(string wn, int t, value wv);
 	    Wire* getWirePtr(string wn);
 	    Wire* getWire(int index) { return wires.at(index - 1); }        
-        void print();     
+        void print(int TOLE);     
         string getName() { return circuitName; }
         int getTimeOfLastEvent() { return timeOfLastEvent; }
     private:
