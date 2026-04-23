@@ -18,7 +18,7 @@ using namespace std;
     public:
         void simulate();
         void addGate(Gate* g)  { gates.push_back(g); }
-        void addWire(Wire* w)  { wires.push_back(w); }
+        void addWire(Wire* w, int index);
         void setName(string n) { circuitName = n;    }
         void addEvent(string wn, int t, value wv);
 	    Wire* getWirePtr(string wn);
