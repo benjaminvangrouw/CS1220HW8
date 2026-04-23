@@ -20,7 +20,7 @@ void Circuit::print() {
 
    for (Wire* w : wires) {
       cout << endl << w->getName() << " |";
-      w->printHistory();
+      w->printHistory(this->getTimeOfLastEvent());
       if (++timeIntervals == 60) { break; }      
    }
 
