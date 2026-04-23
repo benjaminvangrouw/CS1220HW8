@@ -48,13 +48,6 @@ void Circuit::simulate() {
    bool causesChange;
    Event e = eventsQueue.top();
    Wire* thisWire = getWirePtr(e.getWireName());
-
-//   while (e.getTime() == 0) {
-//    thisWire->setState(e.getWireVal(), e.getTime());
-//     eventsQueue.pop();
-//      Event e = eventsQueue.top();
-//      Wire* thisWire = getWirePtr(e.getWireName());
-//   }
     
    while (!eventsQueue.empty()) {
       e = eventsQueue.top();

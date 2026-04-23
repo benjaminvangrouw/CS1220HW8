@@ -17,9 +17,6 @@ Wire::Wire(int wi, string wn, value ws) {
 }
 
 void Wire::setState  (value ws, int time) {
-//    for (lastTimeChange; lastTimeChange <= time; lastTimeChange++) {
-//        wireHistory.push_back(wireHistory.at(lastTimeChange));
-//    }
     if (wireHistory.size() <= time) {
         wireHistory.resize(time + 1, wireHistory.back());
     }
