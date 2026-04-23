@@ -19,7 +19,7 @@ void Wire::setState  (value ws, int time) {
     for (lastTimeChange; lastTimeChange < time; lastTimeChange++) {
         wireHistory.push_back(wireHistory.at(lastTimeChange));
     }
-    wireHistory.push_back(ws);
+    wireHistory.at(time) = ws;
     wireState = ws;
 }
 

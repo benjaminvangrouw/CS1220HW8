@@ -1,3 +1,3 @@
-﻿  main.cpp
-C:\Users\Anonymous Cow\CS1220HW8\main.cpp(78,11): warning C4101: 'stateValue': unreferenced local variable
+﻿  Circuit.cpp
+C:\Users\Anonymous Cow\CS1220HW8\Circuit.cpp(29,22): warning C4018: '<': signed/unsigned mismatch
   HW8.vcxproj -> C:\Users\Anonymous Cow\CS1220HW8\x64\Debug\HW8.exe

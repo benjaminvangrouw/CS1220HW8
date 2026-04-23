@@ -48,9 +48,17 @@ void Circuit::simulate() {
    bool causesChange;
    Event e = eventsQueue.top();
    Wire* thisWire = getWirePtr(e.getWireName());
+
+//   while (e.getTime() == 0) {
+//    thisWire->setState(e.getWireVal(), e.getTime());
+//     eventsQueue.pop();
+//      Event e = eventsQueue.top();
+//      Wire* thisWire = getWirePtr(e.getWireName());
+//   }
     
    while (!eventsQueue.empty()) {
       e = eventsQueue.top();
+      cout << e.getWireName() << " " << e.getTime() << " " << e.getWireVal() << " " << e.getCount() << endl;
       thisWire = getWirePtr(e.getWireName());
 
       //check if the event changes a future wire state
