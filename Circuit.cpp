@@ -78,6 +78,9 @@ void Circuit::simulate() {
 
       thisWire->setState(e.getWireVal(), e.getTime());
 
+      if (eventsQueue.size() == 1) {
+         timeOfLastEvent = e.getTime();
+      }
 
       eventsQueue.pop();
    }
