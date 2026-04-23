@@ -8,6 +8,12 @@
  #include <iostream>
 #include "Circuit.h"
 
+
+void Circuit::addWire(Wire *w, int index) { 
+
+    if (index >= wires.size()) wires.resize(index, new Wire(-1, " "));
+    wires.at(index - 1) = w;
+}
 void Circuit::addEvent(string wn, int t, value wv) {
    Event e(wn, t, wv);
    eventsQueue.push(e);
@@ -19,9 +25,11 @@ void Circuit::print() {
    cout << circuitName;
 
    for (Wire* w : wires) {
-      cout << endl << w->getName() << " |";
-      w->printHistory();
-      if (++timeIntervals == 60) { break; }      
+       if (w->getIndex() != 0) {
+           cout << endl << w->getName() << " |";
+           w->printHistory();
+           if (++timeIntervals == 60) { break; }
+       }
    }
 
    cout << "\n   ";
