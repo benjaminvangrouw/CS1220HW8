@@ -16,6 +16,7 @@ using namespace std;
 
  class Circuit {
     public:
+        Circuit() { timeOfLastEvent = 0; }
         void simulate();
         void addGate(Gate* g)  { gates.push_back(g); }
         void addWire(Wire* w, int index);
