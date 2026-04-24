@@ -1,7 +1,9 @@
-/****************************************
- * Authors: Benjamin Van Grouw and David Hokuf
- * Date:
- * *************************************/
+/***************************************************
+ * Authors: David Hokuf and Benjamin Van Grouw
+ * Date: 04/20/2026
+ * CS1220 Final Project
+ * Team 2
+ ***************************************************/
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -71,7 +73,7 @@ int main() {
 
 		}
 	}
-	// While thre are more characters in the file
+	// While there are more characters in the file
 	while (vectorFile >> next) {
 		string trash;
 		// Keyword <VECTOR>
