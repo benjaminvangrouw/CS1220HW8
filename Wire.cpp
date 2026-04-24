@@ -25,7 +25,9 @@ void Wire::setState  (value ws, int time) {
     wireState = ws;
 }
 
-void Wire::printHistory(int timeOfLastEvent) {
+void Wire::printHistory(int timeOfLastEvent) {    
+    if (wireHistory.size() > 61) { wireHistory.resize(61);}
+    
     setState(wireHistory.back(), timeOfLastEvent);
     
     for (value i : wireHistory) {

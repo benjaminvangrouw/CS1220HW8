@@ -64,7 +64,7 @@ void Circuit::simulate() {
    Wire* thisWire = getWirePtr(e.getWireName());
     
    while (!eventsQueue.empty() && e.getTime() < 61) {
-        e = eventsQueue.top();
+      e = eventsQueue.top();
       cout << e.getWireName() << " " << e.getTime() << " " << e.getWireVal() << " " << e.getCount() << endl;
       thisWire = getWirePtr(e.getWireName());
 
@@ -84,11 +84,13 @@ void Circuit::simulate() {
 
       thisWire->setState(e.getWireVal(), e.getTime());
 
-      if (eventsQueue.size() == 1) {
-         timeOfLastEvent = e.getTime();
+      if (eventsQueue.size() == 1 || e.getTime() == 60) {
+         
       }
 
       eventsQueue.pop();
    }
+
+   timeOfLastEvent = e.getTime();
 }
 
