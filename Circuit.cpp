@@ -5,8 +5,9 @@
  * Team 2
  ***************************************************/
 
- #include <iostream>
+#include <iostream>
 #include "Circuit.h"
+#include "Wire.h"
 
 
 void Circuit::addWire(Wire *w, int index) { 
@@ -62,8 +63,8 @@ void Circuit::simulate() {
    Event e = eventsQueue.top();
    Wire* thisWire = getWirePtr(e.getWireName());
     
-   while (!eventsQueue.empty()) {
-      e = eventsQueue.top();
+   while (!eventsQueue.empty() && e.getTime() < 61) {
+        e = eventsQueue.top();
       cout << e.getWireName() << " " << e.getTime() << " " << e.getWireVal() << " " << e.getCount() << endl;
       thisWire = getWirePtr(e.getWireName());
 

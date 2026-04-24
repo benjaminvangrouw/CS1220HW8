@@ -48,21 +48,22 @@ int main() {
 			int input2;
 			int output;
 			GateType type;
-			circuitFile >> delay >> trash >> input1 >> input2 >> output;
-			if (next == "AND") type = GateType::AND;
-			else if (next == "OR") type = GateType::OR;
-			else if (next == "XOR") type = GateType::XOR;
-			else if (next == "NAND") type = GateType::NAND;
-			else if (next == "NOR") type = GateType::NOR;
-			else if (next == "NOT") type = GateType::NOT;
-			else if (next == "XNOR") type = GateType::XNOR;
-			else cerr << "Invalid keyword in file: " << next << endl;
 			Gate* newGate;
 			if (next == "NOT") {
-				newGate = new Gate(type, delay, circuit->getWire(input1), new Wire(0, " "), circuit->getWire(input2));
+				type = GateType::NOT;
+				circuitFile >> delay >> trash >> input1 >> output;
+				newGate = new Gate(type, delay, circuit->getWire(input1), new Wire(0, " "), circuit->getWire(output));
 				circuit->getWire(input1)->setDrives(newGate);
 			}
 			else {
+				circuitFile >> delay >> trash >> input1 >> input2 >> output;
+				if (next == "AND") type = GateType::AND;
+				else if (next == "OR") type = GateType::OR;
+				else if (next == "XOR") type = GateType::XOR;
+				else if (next == "NAND") type = GateType::NAND;
+				else if (next == "NOR") type = GateType::NOR;
+				else if (next == "XNOR") type = GateType::XNOR;
+				else cerr << "Invalid keyword in file: " << next << endl;
 				newGate = new Gate(type, delay, circuit->getWire(input1), circuit->getWire(input2), circuit->getWire(output));
 				circuit->getWire(input1)->setDrives(newGate);
 				circuit->getWire(input2)->setDrives(newGate);
